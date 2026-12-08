@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>모바일·웹 애플리케이션 실습 포털</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --shadow-hover: 0 12px 20px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --text-main: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: #334155;
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+    }
+
+    header .badge {
+      display: inline-block;
+      background-color: rgba(37, 99, 235, 0.1);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    main {
+      flex: 1;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .icon-map { background-color: rgba(8, 118, 223, 0.12); color: #0876df; }
+    .icon-weather { background-color: rgba(47, 111, 237, 0.12); color: #2f6fed; }
+    .icon-palace { background-color: rgba(180, 83, 9, 0.12); color: #b45309; }
+
+    .file-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background-color: var(--bg);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background-color: var(--bg);
+      color: var(--text-muted);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      flex: 0 0 auto;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-muted);
+    }
+
+    .notice-box {
+      margin-top: 2.5rem;
+      padding: 1.25rem 1.5rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .notice-box strong {
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="badge">GitHub Pages Web App Hub</span>
+    <h1>웹 &amp; 모바일 애플리케이션 실행 허브</h1>
+    <p>카드를 선택하여 각 웹 애플리케이션을 바로 실행하거나 새 탭에서 확인할 수 있습니다.</p>
+  </header>
+
+  <main>
+    <div class="grid">
+      <!-- 1. 서울 길찾기 -->
+      <article class="card">
+        <div class="card-header">
+          <div class="icon-box icon-map" aria-hidden="true">🗺️</div>
+          <span class="file-tag">Seoul_GoogleMaps_GPS_Navigation.html</span>
+        </div>
+        <h2>서울 길찾기 · Google Maps</h2>
+        <p>Google Maps Platform(JavaScript, Places, Routes API)과 브라우저 GPS 위치 서비스를 연동해 서울 지역 장소 검색 및 대중교통·도로 경로를 안내합니다.</p>
+        <div class="tags">
+          <span class="tag">Google Maps API</span>
+          <span class="tag">Geolocation GPS</span>
+          <span class="tag">openrouteservice</span>
+        </div>
+        <div class="btn-group">
+          <a href="./SeoulNavigation/Seoul_GoogleMaps_GPS_Navigation.html" class="btn btn-primary">바로 실행</a>
+          <a href="./SeoulNavigation/Seoul_GoogleMaps_GPS_Navigation.html" target="_blank" rel="noopener" class="btn btn-secondary" title="새 탭에서 열기">새 탭 ↗</a>
+        </div>
+      </article>
+
+      <!-- 2. 지역별 날씨 -->
+      <article class="card">
+        <div class="card-header">
+          <div class="icon-box icon-weather" aria-hidden="true">⛅</div>
+          <span class="file-tag">weather-app-integrated.html</span>
+        </div>
+        <h2>지역별 날씨 &amp; 예보 대시보드</h2>
+        <p>모의 데이터와 실시간 Open-Meteo API를 전환하며 현재 날씨, 24시간 SVG 기온·강수 그래프, 7일 예보, 도시 검색 및 즐겨찾기 기능을 제공합니다.</p>
+        <div class="tags">
+          <span class="tag">Open-Meteo API</span>
+          <span class="tag">SVG 차트</span>
+          <span class="tag">LocalStorage</span>
+        </div>
+        <div class="btn-group">
+          <a href="./Weather/weather-app-integrated.html" class="btn btn-primary">바로 실행</a>
+          <a href="./Weather/weather-app-integrated.html" target="_blank" rel="noopener" class="btn btn-secondary" title="새 탭에서 열기">새 탭 ↗</a>
+        </div>
+      </article>
+
+      <!-- 3. 경복궁 문화유산 탐방 앱 -->
+      <article class="card">
+        <div class="card-header">
+          <div class="icon-box icon-palace" aria-hidden="true">🏯</div>
+          <span class="file-tag">gyeongbokgung.html</span>
+        </div>
+        <h2>경복궁 문화유산 탐방 앱</h2>
+        <p>jQuery Mobile 기반의 다중 페이지 모바일 웹 앱으로, 궁궐 역사 소개, 유튜브 및 로컬 영상·오디오 재생 제어, 팝업 사진 갤러리를 포함합니다.</p>
+        <div class="tags">
+          <span class="tag">jQuery Mobile</span>
+          <span class="tag">멀티미디어 제어</span>
+          <span class="tag">팝업 갤러리</span>
+        </div>
+        <div class="btn-group">
+          <a href="./Kyungbok/Gyeongbokgung.html" class="btn btn-primary">바로 실행</a>
+          <a href="./Kyungbok/Gyeongbokgung.html" target="_blank" rel="noopener" class="btn btn-secondary" title="새 탭에서 열기">새 탭 ↗</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="notice-box">
+      <strong>GitHub Pages 배포 시 확인 사항</strong>
+      1. 기존 3번째 파일(경복궁 앱)은 메인 페이지와 이름이 겹치지 않도록 <code>gyeongbokgung.html</code>로 변경하여 루트 경로에 함께 업로드하세요.<br>
+      2. 경복궁 앱 내부의 미디어 파일 경로 중 역슬래시(<code>imges\...</code>)는 Windows 외 환경(Linux/GitHub Pages)에서 깨질 수 있으므로 슬래시(<code>imges/...</code>)로 수정하는 것을 권장합니다.<br>
+      3. <strong>서울 길찾기</strong> 앱에서 Google 지도를 직접 표시하려면 실행 후 좌측 <strong>API 설정</strong>에서 Google Cloud HTTP 리퍼러에 본인의 <code>*.github.io</code> 도메인을 등록해야 합니다.
+    </div>
+  </main>
+
+  <footer>
+    Hosted on GitHub Pages · Web &amp; Mobile Application Portfolio
+  </footer>
+
+</body>
+</html>
